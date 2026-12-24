@@ -1,0 +1,265 @@
+/* css/styles.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--green-sage) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
+    color: var(--green-deep);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Borde superior arcoíris muy fino */
+.rainbow-top-bar {
+    height: 5px;
+    width: 100%;
+    background: var(--rainbow-accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* --- MODAL DE LA CARTA PRINCIPAL --- */
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 53, 47, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.letter-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter-paper {
+    background: #fffdf9;
+    max-width: 600px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--green-sage);
+    position: relative;
+    transform: translateY(30px) scale(0.96);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-overlay.is-open .letter-paper {
+    transform: translateY(0) scale(1);
+}
+
+/* Decoración navideña de la carta */
+[data-season="navidad"] .letter-paper {
+    border-top: 6px solid var(--seasonal-accent);
+    box-shadow: 0 24px 60px rgba(30, 53, 47, 0.3), inset 0 0 0 6px #fffdf9, inset 0 0 0 7px rgba(201, 162, 39, 0.35);
+}
+
+.letter-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    background: var(--rainbow-soft);
+    color: var(--green-deep);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.letter-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--green-deep);
+    margin-bottom: 0.25rem;
+}
+
+.letter-date {
+    font-size: 0.9rem;
+    color: var(--green-material);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.letter-body {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    white-space: pre-line; /* Respeta tus saltos de línea tal cual los escribas */
+    color: #2b3a33;
+    margin-bottom: 2rem;
+}
+
+.btn-primary {
+    background: var(--green-material);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 99px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--green-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 53, 47, 0.2);
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    color: var(--green-deep);
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    color: var(--green-material);
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+}
+
+/* Secciones */
+.section {
+    margin-top: 3rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Tarjeta de Mensaje Diario */
+.daily-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    border-left: 5px solid var(--green-material);
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--rainbow-soft);
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.daily-card blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--green-deep);
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Buzón de Cartas */
+.mailbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.mailbox-item {
+    background: var(--bg-card);
+    border: 1px solid var(--green-soft);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.mailbox-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--green-sage);
+    box-shadow: var(--shadow-soft);
+}
+
+.mailbox-item h3 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+}
+
+.mailbox-item span {
+    font-size: 0.82rem;
+    color: var(--green-material);
+}
+
+/* Galería */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.gallery-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--green-soft);
+}
+
+.gallery-card img,
+.gallery-card video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card figcaption {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    color: var(--green-deep);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.85rem;
+    color: var(--green-material);
+    margin-top: 3rem;
+    border-top: 1px solid var(--green-soft);
+}

@@ -1,0 +1,37 @@
+/* css/variables.css */
+:root {
+    /* Verdes materiales y botánicos */
+    --bg-canvas: #f4f7f2;          /* Papel crema verdoso muy suave */
+    --bg-card: #ffffff;
+    --green-deep: #1e352f;         /* Verde bosque profundo (textos principales) */
+    --green-material: #3a5a40;     /* Verde hoja / material */
+    --green-sage: #a3b18a;         /* Verde salvia (bordes y fondos suaves) */
+    --green-soft: #dad7cd;
+
+    /* Gradiente arcoíris sutil (refracción biológica) */
+    --rainbow-accent: linear-gradient(
+        90deg,
+        #e63946, #f4a261, #e9c46a, #2a9d8f, #457b9d, #9b5de5
+    );
+    --rainbow-soft: linear-gradient(
+        135deg,
+        rgba(230, 57, 70, 0.12),
+        rgba(233, 196, 106, 0.12),
+        rgba(42, 157, 143, 0.12),
+        rgba(155, 93, 229, 0.12)
+    );
+
+    /* Tipografías y medidas */
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-soft: 0 12px 32px rgba(30, 53, 47, 0.10);
+}
+
+/* Capa temporal de Navidad (se activa con data-season="navidad" en <html>) */
+[data-season="navidad"] {
+    --seasonal-accent: #9b2226;    /* Rojo vino navideño */
+    --seasonal-gold: #c9a227;      /* Dorado sello de cera */
+    --bg-canvas: #f1f5f0;
+}
